@@ -1,0 +1,44 @@
+{
+  "name": "winternals-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for Windows internals and hypervisor development: AMD APM, Intel SDM, phnt headers, Windows syscall tables, x86-64 paging, MSRs, VM-exit decoders, CPUID, VMCS fields.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whosstyler/winternals-mcp.git"
+  },
+  "homepage": "https://github.com/whosstyler/winternals-mcp",
+  "bugs": {
+    "url": "https://github.com/whosstyler/winternals-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hypervisor",
+    "windows-internals",
+    "kernel",
+    "amd-svm",
+    "intel-vmx",
+    "phnt",
+    "ntdll",
+    "syscall"
+  ],
+  "license": "MIT",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build-index.js && node build-phnt-index.js && node build-syscall-index.js && node build-paging-ref.js && node build-arch-ref.js",
+    "build:manuals": "node build-index.js",
+    "build:phnt": "node build-phnt-index.js",
+    "build:syscalls": "node build-syscall-index.js",
+    "build:paging": "node build-paging-ref.js",
+    "build:arch": "node build-arch-ref.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

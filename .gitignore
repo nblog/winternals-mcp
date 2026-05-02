@@ -1,0 +1,22 @@
+node_modules/
+
+# AMD/Intel manual PDFs — copyright forbids redistribution. Drop them in
+# ./manuals/ locally; never commit. (See README for download links.)
+manuals/
+*.pdf
+
+# Generated indexes — rebuild via `npm run build` after cloning.
+# index.json is huge (~15 MB), phnt-index/syscall-index are also large.
+# Keep them out of git; checked-in versions go stale fast.
+index.json
+phnt-index.json
+syscall-index.json
+paging-index.json
+arch-index.json
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
