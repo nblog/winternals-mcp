@@ -27,6 +27,10 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
+    "setup": "node setup.js",
+    "setup:cursor": "node setup.js --install-cursor",
+    "setup:claude": "node setup.js --install-claude",
+    "setup:all": "node setup.js --install",
     "build": "node build-index.js && node build-phnt-index.js && node build-syscall-index.js && node build-paging-ref.js && node build-arch-ref.js",
     "build:manuals": "node build-index.js",
     "build:phnt": "node build-phnt-index.js",

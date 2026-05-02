@@ -16,48 +16,72 @@ Windows work:
 Everything is pre-baked into JSON indexes at build time and served from RAM,
 so even fuzzy queries return in single-digit ms.
 
-## Install
+## Quick start
 
 ```bash
 git clone --recurse-submodules https://github.com/whosstyler/winternals-mcp.git
 cd winternals-mcp
 npm install
+npm run setup:all     # downloads PDFs, builds indexes, installs into Cursor + Claude Desktop
 ```
 
-### Drop the PDFs in `./manuals/`
+That single `setup:all` command:
 
-The AMD/Intel manuals are **not** in this repo (Intel/AMD copyrights forbid
-redistribution, and they're ~80 MB combined). After cloning, create a
-`manuals/` folder and drop the PDFs in:
+1. Downloads the AMD APM, Intel SDM, and VMCS-Layout PDFs (~36 MB) from
+   [`ayoubfaouzi/cpu-internals`](https://github.com/ayoubfaouzi/cpu-internals)
+   into `./manuals/` (skipped if already present).
+2. Builds all five JSON indexes (~30–60s on first run).
+3. Registers `winternals` in your Cursor (`~/.cursor/mcp.json`) and Claude
+   Desktop (`%APPDATA%\Claude\claude_desktop_config.json` /
+   `~/Library/Application Support/Claude/claude_desktop_config.json`)
+   configs, backing up any existing config to `*.bak`.
 
-```
-winternals-mcp/
-├── manuals/                                  # gitignored
-│   ├── 24593.pdf                             # AMD APM Vol 2: System Programming
-│   ├── 24594.pdf                             # AMD APM Vol 3: General-Purpose & System Instructions
-│   ├── 325462-sdm-vol-1-2abcd-3abcd.pdf      # Intel SDM combined
-│   └── VMCS-Layout.pdf                       # optional
-├── phnt/                                     # submodule
-└── syscall-tables/                           # submodule
-```
+Then **restart your MCP client** to pick up the new server.
 
-Filenames matter — `build-index.js` keys off them. If you keep your PDFs
-somewhere else, point the builder at them with the env var:
+### Setup variants
+
+| Command                  | What it does |
+|--------------------------|--------------|
+| `npm run setup`          | Download PDFs + build, but don't touch any client config (prints the snippet to paste) |
+| `npm run setup:cursor`   | Download + build + install only into Cursor |
+| `npm run setup:claude`   | Download + build + install only into Claude Desktop |
+| `npm run setup:all`      | Download + build + install into both |
+| `node setup.js --no-build`     | Just download the PDFs |
+| `node setup.js --print-config` | Print the MCP config JSON and exit |
+| `node setup.js --force`        | Re-download PDFs even if present |
+
+If you already have the PDFs somewhere else, point the manual builder at them
+instead:
 
 ```bash
 MCP_MANUALS_DIR=/some/path/to/pdfs npm run build:manuals
 ```
 
-The phnt headers and syscall tables come in as git submodules under `phnt/`
-and `syscall-tables/`. If you cloned without `--recurse-submodules`, run
-`git submodule update --init`.
+### What the install actually configures
 
-### Where to get the PDFs
+```json
+{
+  "mcpServers": {
+    "winternals": {
+      "command": "node",
+      "args": ["<absolute path>/server.js"]
+    }
+  }
+}
+```
 
-- AMD APM: <https://www.amd.com/en/support/tech-docs> (search for `24593` and `24594`)
+The phnt headers and syscall tables come in as git submodules. If you cloned
+without `--recurse-submodules`, run `git submodule update --init`.
+
+### Where the PDFs come from
+
+The setup script pulls from [ayoubfaouzi/cpu-internals](https://github.com/ayoubfaouzi/cpu-internals).
+If you'd rather grab them straight from the vendors:
+
+- AMD APM: <https://www.amd.com/en/support/tech-docs> (search for `24593`, `24594`)
 - Intel SDM: <https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html>
-  (the combined volume, currently `325462`)
-- VMCS-Layout: any extracted Appendix B from Intel SDM Vol 3D works (optional)
+  (combined volume, currently `325462`)
+- VMCS-Layout: extracted Appendix B from Intel SDM Vol 3D (optional)
 
 ## Build the indexes
 
