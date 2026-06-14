@@ -5,8 +5,8 @@ to the references you actually need when writing a hypervisor or doing low-level
 Windows work:
 
 - **AMD APM Vol 2 / Vol 3, Intel SDM, VMCS layout** — full-text search over the PDFs
-- **phnt** (Process Hacker NT) — every Windows kernel struct, enum, function
-  declaration, and `#define`
+- **System Informer phnt** (Process Hacker NT) — every Windows kernel struct,
+  enum, function declaration, and `#define`
 - **Per-build Windows syscall tables** — NT 6 → Windows 11 (build 3790 → 29560)
 - **x86-64 paging** — PTE/PDE/PDPE/PML4E/PML5E bit layouts, CR0/CR4/EFER
 - **Architecture quick-reference** — MSR registry (Intel + AMD), SVM EXITCODEs,
@@ -70,7 +70,9 @@ MCP_MANUALS_DIR=/some/path/to/pdfs npm run build:manuals
 }
 ```
 
-The phnt headers and syscall tables come in as git submodules. If you cloned
+The phnt headers come from `systeminformer/phnt/include` in the
+[`winsiderss/systeminformer`](https://github.com/winsiderss/systeminformer)
+submodule. Syscall tables come in as a separate git submodule. If you cloned
 without `--recurse-submodules`, run `git submodule update --init`.
 
 ### Where the PDFs come from
@@ -143,10 +145,10 @@ than running it directly. For Cursor or Claude Desktop, add to the MCP config:
 | Tool             | Purpose |
 |------------------|---------|
 | `nt_struct`      | Look up structs/unions/enums (handles `} *PFOO, FOO;` aliases) |
-| `nt_function`    | Look up `Nt*`/`Zw*`/`Rtl*`/`Mm*`/`Io*`/`Ke*`/`Ex*`/etc. declarations; falls back to raw grep over `phnt/*.h` if not in the parsed index |
+| `nt_function`    | Look up `Nt*`/`Zw*`/`Rtl*`/`Mm*`/`Io*`/`Ke*`/`Ex*`/etc. declarations; falls back to raw grep over `systeminformer/phnt/include/*.h` if not in the parsed index |
 | `nt_define`      | Look up `#define` constants |
 | `nt_search`      | Full-text search across all phnt entries with relevance ranking; raw-grep fallback |
-| `nt_read_header` | Read a line range from any `phnt/*.h` |
+| `nt_read_header` | Read a line range from any `systeminformer/phnt/include/*.h` |
 
 ### Syscall tables (`syscall-index.json`)
 
@@ -191,5 +193,5 @@ PRs welcome — keep entries terse and source them from the AMD APM or Intel SDM
 
 ## License
 
-MIT for the server code in this repo. Bundled submodules (`phnt`,
+MIT for the server code in this repo. Bundled submodules (`systeminformer`,
 `syscall-tables`) and the AMD/Intel PDFs are governed by their own licenses.

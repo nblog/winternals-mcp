@@ -1,6 +1,6 @@
-[submodule "phnt"]
-	path = phnt
-	url = https://github.com/winsiderss/phnt.git
 [submodule "syscall-tables"]
 	path = syscall-tables
 	url = https://github.com/hfiref0x/SyscallTables.git
+[submodule "systeminformer"]
+	path = systeminformer
+	url = https://github.com/winsiderss/systeminformer.git

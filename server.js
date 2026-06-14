@@ -16,6 +16,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const DIR = import.meta.dirname;
+const PHNT_INCLUDE_DIR = join(DIR, "systeminformer", "phnt", "include");
 
 // ─── Load indexes ───────────────────────────────────────────────────────────
 
@@ -44,12 +45,12 @@ console.error(`  Arch ref: ${archIndex ? `${archIndex.msrs.length} MSRs, ${archI
 const phntFileCache = new Map();
 function readPhntFile(file) {
   if (phntFileCache.has(file)) return phntFileCache.get(file);
-  const content = readFileSync(join(DIR, "phnt", file), "utf-8");
+  const content = readFileSync(join(PHNT_INCLUDE_DIR, file), "utf-8");
   phntFileCache.set(file, content);
   return content;
 }
 function listPhntHeaders() {
-  return readdirSync(join(DIR, "phnt")).filter(f => f.endsWith(".h"));
+  return readdirSync(PHNT_INCLUDE_DIR).filter(f => f.endsWith(".h"));
 }
 function grepPhnt(query, maxResults, contextBefore = 2, contextAfter = 10) {
   const q = query.toLowerCase();
@@ -584,7 +585,7 @@ server.tool("nt_read_header",
     end_line: z.number().optional().describe("End line (default: start+200)")
   },
   async ({ file, start_line, end_line }) => {
-    const filePath = join(DIR, "phnt", file);
+    const filePath = join(PHNT_INCLUDE_DIR, file);
     if (!existsSync(filePath)) {
       const available = listPhntHeaders().join(", ");
       return { content: [{ type: "text", text: `File not found: ${file}\nAvailable: ${available}` }] };

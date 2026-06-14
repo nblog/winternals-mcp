@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "fs";
 import { join, basename } from "path";
 
-const PHNT_DIR = join(import.meta.dirname, "phnt");
+const PHNT_INCLUDE_DIR = join(import.meta.dirname, "systeminformer", "phnt", "include");
 const INDEX_PATH = join(import.meta.dirname, "phnt-index.json");
 
 function parseHeader(filePath) {
@@ -177,7 +177,7 @@ function parseHeader(filePath) {
 }
 
 function main() {
-  const files = readdirSync(PHNT_DIR).filter(f => f.endsWith(".h")).sort();
+  const files = readdirSync(PHNT_INCLUDE_DIR).filter(f => f.endsWith(".h")).sort();
   console.log(`Parsing ${files.length} phnt headers...`);
 
   const index = {
@@ -187,7 +187,7 @@ function main() {
   };
 
   for (const file of files) {
-    const filePath = join(PHNT_DIR, file);
+    const filePath = join(PHNT_INCLUDE_DIR, file);
     const entries = parseHeader(filePath);
     console.log(`  ${file}: ${entries.length} entries`);
     index.files.push(file);
