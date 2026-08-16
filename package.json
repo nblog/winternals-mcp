@@ -25,6 +25,9 @@
   ],
   "license": "MIT",
   "main": "server.js",
+  "bin": {
+    "winternals-mcp": "server.js"
+  },
   "type": "module",
   "scripts": {
     "start": "node server.js",
